@@ -1,0 +1,17 @@
+{
+    "model": "SAM ViT-B (coco_bce_dice_best)",
+    "decoder_checkpoint": "coco_bce_dice_best.pth",
+    "dataset": "Oxford-IIIT Pet",
+    "split": "test",
+    "device": "mps",
+    "samples": 50,
+    "prompt": "ground_truth_bounding_box",
+    "multimask_output": false,
+    "mean_iou": 0.8540919514043104,
+    "mean_dice": 0.9199620884953312,
+    "mean_pixel_accuracy": 0.9403477777342534,
+    "mean_precision": 0.9740123113365361,
+    "mean_recall": 0.8748685393013282,
+    "mean_predicted_iou": 0.9082734680175781,
+    "mean_inference_time_seconds": 3.1783836058783344
+}

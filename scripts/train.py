@@ -391,7 +391,21 @@ def main():
 
     parser.add_argument("--val-limit", type=int)
 
+    parser.add_argument(
+        "--dataset",
+        choices=["oxford", "coco"],
+        default="oxford"
+    )
+
     args = parser.parse_args()
+
+    if args.dataset == "oxford":
+        data_dir = ROOT / "data/processed/oxford_pets"
+        dataset_name = "Oxford-IIIT Pet"
+    else:
+        data_dir = ROOT / "data/processed/coco_pets"
+        dataset_name = "COCO 2017 (cat/dog subset)"
+
 
     if args.epochs < 1 or args.lr <= 0:
         parser.error("Epochs and learning rate must be positive")
@@ -408,7 +422,11 @@ def main():
 
     device = get_device()
 
-    run_name = args.loss
+    run_name = (
+        args.loss
+        if args.dataset == "oxford"
+        else f"coco_{args.loss}"
+    )
 
     if args.train_limit is not None or args.val_limit is not None:
 
@@ -431,11 +449,11 @@ def main():
     print(f"Learning rate: {args.lr}")
 
     train_dataset = SegmentationDataset(
-        DATA_DIR, split="train"
+        data_dir, split="train"
     )
 
     val_dataset = SegmentationDataset(
-        DATA_DIR, split="val"
+        data_dir, split="val"
     )
 
     train_indices = list(range(len(train_dataset)))
@@ -543,9 +561,11 @@ def main():
             index=False
         )
 
+    print(f"Dataset: {dataset_name}")
+
     summary = {
         "model": "SAM ViT-B",
-        "dataset": "Oxford-IIIT Pet",
+        "dataset": dataset_name,
         "loss_function": args.loss,
         "device": device,
         "seed": SEED,

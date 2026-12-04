@@ -141,7 +141,21 @@ def main():
         help="Path to fine-tuned mask decoder checkpoint"
     )
 
+    parser.add_argument(
+        "--dataset",
+        choices=["oxford", "coco"],
+        default="oxford"
+    )
+
     args = parser.parse_args()
+
+    if args.dataset == "oxford":
+        data_dir = ROOT / "data/processed/oxford_pets"
+        dataset_name = "Oxford-IIIT Pet"
+    else:
+        data_dir = ROOT / "data/processed/coco_pets"
+        dataset_name = "COCO 2017 (cat/dog subset)"
+
 
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
@@ -160,12 +174,14 @@ def main():
 
         output_root = ROOT / "results/fine_tuned_evaluation"
 
-        run_name = f"{decoder_path.stem}_oxford_{args.split}"
+        run_name = run_name = (
+    f"{decoder_path.stem}_{args.dataset}_{args.split}"
+)
 
     else:
         model_name = "SAM ViT-B"
         output_root = OUTPUT_DIR
-        run_name = f"oxford_{args.split}"
+        run_name = run_name = f"{args.dataset}_{args.split}"
 
     if args.limit is not None:
         run_name += f"_smoke_{args.limit}"
@@ -179,7 +195,7 @@ def main():
     print(f"Dataset split: {args.split}")
 
     dataset = SegmentationDataset(
-        DATA_DIR,
+        data_dir,
         split=args.split
     )
 
@@ -281,7 +297,7 @@ def main():
             if decoder_path is not None
             else None
         ),
-        "dataset": "Oxford-IIIT Pet",
+        "dataset": dataset_name,
         "split": args.split,
         "device": device,
         "samples": len(df),
