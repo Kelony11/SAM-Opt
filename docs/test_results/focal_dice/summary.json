@@ -1,0 +1,17 @@
+{
+    "model": "SAM ViT-B (focal_dice_best)",
+    "decoder_checkpoint": "focal_dice_best.pth",
+    "dataset": "Oxford-IIIT Pet",
+    "split": "test",
+    "device": "mps",
+    "samples": 50,
+    "prompt": "ground_truth_bounding_box",
+    "multimask_output": false,
+    "mean_iou": 0.8841979649161675,
+    "mean_dice": 0.9352908949708327,
+    "mean_pixel_accuracy": 0.9488428461369773,
+    "mean_precision": 0.9618552572594529,
+    "mean_recall": 0.9152336454118862,
+    "mean_predicted_iou": 0.8687693178653717,
+    "mean_inference_time_seconds": 3.155716270741541
+}
