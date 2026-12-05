@@ -1,0 +1,34 @@
+{
+    "model": "SAM ViT-B",
+    "dataset": "COCO 2017 (cat/dog subset)",
+    "loss_function": "bce_dice",
+    "device": "mps",
+    "seed": 42,
+    "epochs": 3,
+    "learning_rate": 0.0001,
+    "batch_size": 1,
+    "weight_decay": 0.0001,
+    "iou_loss_weight": 1.0,
+    "base_checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+    "training_samples": 120,
+    "validation_samples": 30,
+    "best_epoch": 1,
+    "initial_validation_metrics": {
+        "mean_iou": 0.8529365350066977,
+        "mean_dice": 0.9169816137931391,
+        "mean_pixel_accuracy": 0.9833720683619419,
+        "mean_precision": 0.9663520572936924,
+        "mean_recall": 0.8789862655649764,
+        "mean_predicted_iou": 0.9643543422222137
+    },
+    "best_validation_metrics": {
+        "mean_iou": 0.8702204091659493,
+        "mean_dice": 0.92936680022611,
+        "mean_pixel_accuracy": 0.9825169828710043,
+        "mean_precision": 0.9016159801423119,
+        "mean_recall": 0.961907854199361,
+        "mean_predicted_iou": 0.8799874305725097
+    },
+    "iou_improvement": 0.01728387415925159,
+    "checkpoint": "models/fine_tuned/coco_bce_dice_best.pth"
+}

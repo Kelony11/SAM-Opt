@@ -1,0 +1,16 @@
+{
+    "model": "SAM ViT-B",
+    "dataset": "Oxford-IIIT Pet",
+    "split": "val",
+    "device": "mps",
+    "samples": 30,
+    "prompt": "ground_truth_bounding_box",
+    "multimask_output": false,
+    "mean_iou": 0.6623440037155707,
+    "mean_dice": 0.7360818851138796,
+    "mean_pixel_accuracy": 0.8048815658107464,
+    "mean_precision": 0.8094451957524066,
+    "mean_recall": 0.6823186087944767,
+    "mean_predicted_iou": 0.9329698503017425,
+    "mean_inference_time_seconds": 3.238074770771588
+}

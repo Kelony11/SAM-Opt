@@ -1,0 +1,1815 @@
+{
+    "dataset": "COCO 2017",
+    "seed": 42,
+    "categories": [
+        "cat",
+        "dog"
+    ],
+    "selection_policy": "One annotated cat or dog per image; non-crowd and non-empty masks",
+    "train": [
+        {
+            "image_id": 357805,
+            "annotation_id": 52562,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000357805.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/train2017/000000357805.jpg"
+        },
+        {
+            "image_id": 508555,
+            "annotation_id": 2343,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000508555.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/train2017/000000508555.jpg"
+        },
+        {
+            "image_id": 119171,
+            "annotation_id": 49080,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000119171.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/train2017/000000119171.jpg"
+        },
+        {
+            "image_id": 216548,
+            "annotation_id": 50671,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000216548.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000216548.jpg"
+        },
+        {
+            "image_id": 370808,
+            "annotation_id": 53056,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000370808.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000370808.jpg"
+        },
+        {
+            "image_id": 478927,
+            "annotation_id": 52981,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000478927.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000478927.jpg"
+        },
+        {
+            "image_id": 14168,
+            "annotation_id": 4823,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000014168.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/train2017/000000014168.jpg"
+        },
+        {
+            "image_id": 155205,
+            "annotation_id": 46858,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000155205.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/train2017/000000155205.jpg"
+        },
+        {
+            "image_id": 400569,
+            "annotation_id": 11383,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000400569.png",
+            "license_id": 6,
+            "source_url": "http://images.cocodataset.org/train2017/000000400569.jpg"
+        },
+        {
+            "image_id": 329687,
+            "annotation_id": 9085,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000329687.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/train2017/000000329687.jpg"
+        },
+        {
+            "image_id": 199570,
+            "annotation_id": 47449,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000199570.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/train2017/000000199570.jpg"
+        },
+        {
+            "image_id": 151609,
+            "annotation_id": 46585,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000151609.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000151609.jpg"
+        },
+        {
+            "image_id": 326073,
+            "annotation_id": 52225,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000326073.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000326073.jpg"
+        },
+        {
+            "image_id": 269245,
+            "annotation_id": 9375,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000269245.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000269245.jpg"
+        },
+        {
+            "image_id": 204889,
+            "annotation_id": 10762,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000204889.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000204889.jpg"
+        },
+        {
+            "image_id": 521530,
+            "annotation_id": 47339,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000521530.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000521530.jpg"
+        },
+        {
+            "image_id": 510383,
+            "annotation_id": 3997,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000510383.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000510383.jpg"
+        },
+        {
+            "image_id": 472399,
+            "annotation_id": 52083,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000472399.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000472399.jpg"
+        },
+        {
+            "image_id": 463534,
+            "annotation_id": 9754,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000463534.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/train2017/000000463534.jpg"
+        },
+        {
+            "image_id": 294909,
+            "annotation_id": 49034,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000294909.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000294909.jpg"
+        },
+        {
+            "image_id": 450160,
+            "annotation_id": 12653,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000450160.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000450160.jpg"
+        },
+        {
+            "image_id": 257568,
+            "annotation_id": 13119,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000257568.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/train2017/000000257568.jpg"
+        },
+        {
+            "image_id": 159198,
+            "annotation_id": 49844,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000159198.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000159198.jpg"
+        },
+        {
+            "image_id": 222195,
+            "annotation_id": 46679,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000222195.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000222195.jpg"
+        },
+        {
+            "image_id": 163728,
+            "annotation_id": 49061,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000163728.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000163728.jpg"
+        },
+        {
+            "image_id": 161006,
+            "annotation_id": 13196,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000161006.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000161006.jpg"
+        },
+        {
+            "image_id": 389584,
+            "annotation_id": 4288,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000389584.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/train2017/000000389584.jpg"
+        },
+        {
+            "image_id": 455366,
+            "annotation_id": 1402837,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000455366.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/train2017/000000455366.jpg"
+        },
+        {
+            "image_id": 62850,
+            "annotation_id": 49714,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000062850.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000062850.jpg"
+        },
+        {
+            "image_id": 343887,
+            "annotation_id": 6553,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000343887.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000343887.jpg"
+        },
+        {
+            "image_id": 68136,
+            "annotation_id": 48962,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000068136.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000068136.jpg"
+        },
+        {
+            "image_id": 103757,
+            "annotation_id": 51176,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000103757.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000103757.jpg"
+        },
+        {
+            "image_id": 790,
+            "annotation_id": 11434,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000000790.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/train2017/000000000790.jpg"
+        },
+        {
+            "image_id": 471095,
+            "annotation_id": 2952,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000471095.png",
+            "license_id": 5,
+            "source_url": "http://images.cocodataset.org/train2017/000000471095.jpg"
+        },
+        {
+            "image_id": 581873,
+            "annotation_id": 13968,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000581873.png",
+            "license_id": 5,
+            "source_url": "http://images.cocodataset.org/train2017/000000581873.jpg"
+        },
+        {
+            "image_id": 108751,
+            "annotation_id": 48044,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000108751.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000108751.jpg"
+        },
+        {
+            "image_id": 43433,
+            "annotation_id": 15987,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000043433.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/train2017/000000043433.jpg"
+        },
+        {
+            "image_id": 526414,
+            "annotation_id": 1816677,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000526414.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000526414.jpg"
+        },
+        {
+            "image_id": 546378,
+            "annotation_id": 47493,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000546378.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/train2017/000000546378.jpg"
+        },
+        {
+            "image_id": 227606,
+            "annotation_id": 49605,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000227606.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000227606.jpg"
+        },
+        {
+            "image_id": 237284,
+            "annotation_id": 50358,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000237284.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000237284.jpg"
+        },
+        {
+            "image_id": 20087,
+            "annotation_id": 50032,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000020087.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000020087.jpg"
+        },
+        {
+            "image_id": 413616,
+            "annotation_id": 13470,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000413616.png",
+            "license_id": 6,
+            "source_url": "http://images.cocodataset.org/train2017/000000413616.jpg"
+        },
+        {
+            "image_id": 142779,
+            "annotation_id": 12351,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000142779.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/train2017/000000142779.jpg"
+        },
+        {
+            "image_id": 158031,
+            "annotation_id": 52267,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000158031.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/train2017/000000158031.jpg"
+        },
+        {
+            "image_id": 303116,
+            "annotation_id": 50485,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000303116.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/train2017/000000303116.jpg"
+        },
+        {
+            "image_id": 437857,
+            "annotation_id": 51174,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000437857.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/train2017/000000437857.jpg"
+        },
+        {
+            "image_id": 369817,
+            "annotation_id": 50552,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000369817.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/train2017/000000369817.jpg"
+        },
+        {
+            "image_id": 562150,
+            "annotation_id": 1816572,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000562150.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000562150.jpg"
+        },
+        {
+            "image_id": 400313,
+            "annotation_id": 47796,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000400313.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/train2017/000000400313.jpg"
+        },
+        {
+            "image_id": 459111,
+            "annotation_id": 3040,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000459111.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000459111.jpg"
+        },
+        {
+            "image_id": 173515,
+            "annotation_id": 53238,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000173515.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/train2017/000000173515.jpg"
+        },
+        {
+            "image_id": 109708,
+            "annotation_id": 5185,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000109708.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000109708.jpg"
+        },
+        {
+            "image_id": 444343,
+            "annotation_id": 1402494,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000444343.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/train2017/000000444343.jpg"
+        },
+        {
+            "image_id": 276516,
+            "annotation_id": 3585,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000276516.png",
+            "license_id": 6,
+            "source_url": "http://images.cocodataset.org/train2017/000000276516.jpg"
+        },
+        {
+            "image_id": 26645,
+            "annotation_id": 3265,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000026645.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/train2017/000000026645.jpg"
+        },
+        {
+            "image_id": 15267,
+            "annotation_id": 50066,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000015267.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000015267.jpg"
+        },
+        {
+            "image_id": 26733,
+            "annotation_id": 47186,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000026733.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000026733.jpg"
+        },
+        {
+            "image_id": 205378,
+            "annotation_id": 52167,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000205378.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000205378.jpg"
+        },
+        {
+            "image_id": 225608,
+            "annotation_id": 1403371,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000225608.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000225608.jpg"
+        },
+        {
+            "image_id": 103940,
+            "annotation_id": 51667,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000103940.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/train2017/000000103940.jpg"
+        },
+        {
+            "image_id": 106356,
+            "annotation_id": 15703,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000106356.png",
+            "license_id": 6,
+            "source_url": "http://images.cocodataset.org/train2017/000000106356.jpg"
+        },
+        {
+            "image_id": 116518,
+            "annotation_id": 12975,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000116518.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000116518.jpg"
+        },
+        {
+            "image_id": 132578,
+            "annotation_id": 46423,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000132578.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000132578.jpg"
+        },
+        {
+            "image_id": 94140,
+            "annotation_id": 11970,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000094140.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000094140.jpg"
+        },
+        {
+            "image_id": 212025,
+            "annotation_id": 1816662,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000212025.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000212025.jpg"
+        },
+        {
+            "image_id": 336286,
+            "annotation_id": 13788,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000336286.png",
+            "license_id": 5,
+            "source_url": "http://images.cocodataset.org/train2017/000000336286.jpg"
+        },
+        {
+            "image_id": 84218,
+            "annotation_id": 46383,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000084218.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000084218.jpg"
+        },
+        {
+            "image_id": 29176,
+            "annotation_id": 2066998,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000029176.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000029176.jpg"
+        },
+        {
+            "image_id": 298304,
+            "annotation_id": 13508,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000298304.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000298304.jpg"
+        },
+        {
+            "image_id": 288344,
+            "annotation_id": 13505,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000288344.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000288344.jpg"
+        },
+        {
+            "image_id": 387000,
+            "annotation_id": 47943,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000387000.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/train2017/000000387000.jpg"
+        },
+        {
+            "image_id": 113168,
+            "annotation_id": 2671,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000113168.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000113168.jpg"
+        },
+        {
+            "image_id": 234207,
+            "annotation_id": 13608,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000234207.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000234207.jpg"
+        },
+        {
+            "image_id": 4011,
+            "annotation_id": 2067168,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000004011.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000004011.jpg"
+        },
+        {
+            "image_id": 556983,
+            "annotation_id": 50643,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000556983.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000556983.jpg"
+        },
+        {
+            "image_id": 234475,
+            "annotation_id": 49386,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000234475.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/train2017/000000234475.jpg"
+        },
+        {
+            "image_id": 157616,
+            "annotation_id": 10324,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000157616.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000157616.jpg"
+        },
+        {
+            "image_id": 31893,
+            "annotation_id": 46525,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000031893.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/train2017/000000031893.jpg"
+        },
+        {
+            "image_id": 548331,
+            "annotation_id": 12748,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000548331.png",
+            "license_id": 6,
+            "source_url": "http://images.cocodataset.org/train2017/000000548331.jpg"
+        },
+        {
+            "image_id": 562846,
+            "annotation_id": 11816,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000562846.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000562846.jpg"
+        },
+        {
+            "image_id": 259879,
+            "annotation_id": 1816466,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000259879.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000259879.jpg"
+        },
+        {
+            "image_id": 550540,
+            "annotation_id": 2221,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000550540.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000550540.jpg"
+        },
+        {
+            "image_id": 193878,
+            "annotation_id": 4375,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000193878.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/train2017/000000193878.jpg"
+        },
+        {
+            "image_id": 487323,
+            "annotation_id": 48107,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000487323.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/train2017/000000487323.jpg"
+        },
+        {
+            "image_id": 102421,
+            "annotation_id": 52254,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000102421.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000102421.jpg"
+        },
+        {
+            "image_id": 29145,
+            "annotation_id": 46721,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000029145.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000029145.jpg"
+        },
+        {
+            "image_id": 378071,
+            "annotation_id": 5410,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000378071.png",
+            "license_id": 5,
+            "source_url": "http://images.cocodataset.org/train2017/000000378071.jpg"
+        },
+        {
+            "image_id": 199923,
+            "annotation_id": 8695,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000199923.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000199923.jpg"
+        },
+        {
+            "image_id": 121088,
+            "annotation_id": 49909,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000121088.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000121088.jpg"
+        },
+        {
+            "image_id": 389138,
+            "annotation_id": 8636,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000389138.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000389138.jpg"
+        },
+        {
+            "image_id": 442214,
+            "annotation_id": 10412,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000442214.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000442214.jpg"
+        },
+        {
+            "image_id": 80853,
+            "annotation_id": 4213,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000080853.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/train2017/000000080853.jpg"
+        },
+        {
+            "image_id": 471929,
+            "annotation_id": 13240,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000471929.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000471929.jpg"
+        },
+        {
+            "image_id": 549709,
+            "annotation_id": 46566,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000549709.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/train2017/000000549709.jpg"
+        },
+        {
+            "image_id": 531710,
+            "annotation_id": 47330,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000531710.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000531710.jpg"
+        },
+        {
+            "image_id": 536738,
+            "annotation_id": 53024,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000536738.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000536738.jpg"
+        },
+        {
+            "image_id": 414487,
+            "annotation_id": 51863,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000414487.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000414487.jpg"
+        },
+        {
+            "image_id": 329515,
+            "annotation_id": 52523,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000329515.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000329515.jpg"
+        },
+        {
+            "image_id": 150495,
+            "annotation_id": 51171,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000150495.png",
+            "license_id": 6,
+            "source_url": "http://images.cocodataset.org/train2017/000000150495.jpg"
+        },
+        {
+            "image_id": 160501,
+            "annotation_id": 9261,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000160501.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/train2017/000000160501.jpg"
+        },
+        {
+            "image_id": 20769,
+            "annotation_id": 11071,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000020769.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000020769.jpg"
+        },
+        {
+            "image_id": 193506,
+            "annotation_id": 2656,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000193506.png",
+            "license_id": 6,
+            "source_url": "http://images.cocodataset.org/train2017/000000193506.jpg"
+        },
+        {
+            "image_id": 484062,
+            "annotation_id": 12296,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000484062.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/train2017/000000484062.jpg"
+        },
+        {
+            "image_id": 202186,
+            "annotation_id": 10840,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000202186.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000202186.jpg"
+        },
+        {
+            "image_id": 181776,
+            "annotation_id": 53308,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000181776.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000181776.jpg"
+        },
+        {
+            "image_id": 197427,
+            "annotation_id": 1643,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000197427.png",
+            "license_id": 5,
+            "source_url": "http://images.cocodataset.org/train2017/000000197427.jpg"
+        },
+        {
+            "image_id": 326592,
+            "annotation_id": 4239,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000326592.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/train2017/000000326592.jpg"
+        },
+        {
+            "image_id": 339687,
+            "annotation_id": 46598,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000339687.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000339687.jpg"
+        },
+        {
+            "image_id": 26321,
+            "annotation_id": 10029,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000026321.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/train2017/000000026321.jpg"
+        },
+        {
+            "image_id": 408623,
+            "annotation_id": 6338,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000408623.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000408623.jpg"
+        },
+        {
+            "image_id": 422261,
+            "annotation_id": 48631,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000422261.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000422261.jpg"
+        },
+        {
+            "image_id": 460757,
+            "annotation_id": 46435,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000460757.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000460757.jpg"
+        },
+        {
+            "image_id": 474233,
+            "annotation_id": 8790,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000474233.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000474233.jpg"
+        },
+        {
+            "image_id": 552395,
+            "annotation_id": 51098,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000552395.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000552395.jpg"
+        },
+        {
+            "image_id": 302845,
+            "annotation_id": 51575,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000302845.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000302845.jpg"
+        },
+        {
+            "image_id": 513971,
+            "annotation_id": 47667,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000513971.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000513971.jpg"
+        },
+        {
+            "image_id": 174738,
+            "annotation_id": 8602,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000174738.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000174738.jpg"
+        },
+        {
+            "image_id": 543391,
+            "annotation_id": 6150,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000543391.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000543391.jpg"
+        },
+        {
+            "image_id": 138204,
+            "annotation_id": 2834,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000138204.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000138204.jpg"
+        }
+    ],
+    "val": [
+        {
+            "image_id": 482912,
+            "annotation_id": 8300,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000482912.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000482912.jpg"
+        },
+        {
+            "image_id": 446615,
+            "annotation_id": 48024,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000446615.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000446615.jpg"
+        },
+        {
+            "image_id": 21161,
+            "annotation_id": 273500,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000021161.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/train2017/000000021161.jpg"
+        },
+        {
+            "image_id": 232383,
+            "annotation_id": 52602,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000232383.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000232383.jpg"
+        },
+        {
+            "image_id": 230867,
+            "annotation_id": 51611,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000230867.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000230867.jpg"
+        },
+        {
+            "image_id": 460702,
+            "annotation_id": 13311,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000460702.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000460702.jpg"
+        },
+        {
+            "image_id": 61598,
+            "annotation_id": 1817402,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000061598.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000061598.jpg"
+        },
+        {
+            "image_id": 132646,
+            "annotation_id": 51413,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000132646.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000132646.jpg"
+        },
+        {
+            "image_id": 325936,
+            "annotation_id": 1705,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000325936.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000325936.jpg"
+        },
+        {
+            "image_id": 414137,
+            "annotation_id": 11045,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000414137.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000414137.jpg"
+        },
+        {
+            "image_id": 116380,
+            "annotation_id": 52435,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000116380.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000116380.jpg"
+        },
+        {
+            "image_id": 47386,
+            "annotation_id": 3538,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000047386.png",
+            "license_id": 5,
+            "source_url": "http://images.cocodataset.org/train2017/000000047386.jpg"
+        },
+        {
+            "image_id": 499397,
+            "annotation_id": 12812,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000499397.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000499397.jpg"
+        },
+        {
+            "image_id": 313082,
+            "annotation_id": 4981,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000313082.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000313082.jpg"
+        },
+        {
+            "image_id": 568156,
+            "annotation_id": 8454,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000568156.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/train2017/000000568156.jpg"
+        },
+        {
+            "image_id": 123970,
+            "annotation_id": 46948,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000123970.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000123970.jpg"
+        },
+        {
+            "image_id": 559557,
+            "annotation_id": 50368,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000559557.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000559557.jpg"
+        },
+        {
+            "image_id": 307054,
+            "annotation_id": 12534,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000307054.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000307054.jpg"
+        },
+        {
+            "image_id": 209299,
+            "annotation_id": 48080,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000209299.png",
+            "license_id": 5,
+            "source_url": "http://images.cocodataset.org/train2017/000000209299.jpg"
+        },
+        {
+            "image_id": 28874,
+            "annotation_id": 11114,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000028874.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000028874.jpg"
+        },
+        {
+            "image_id": 187167,
+            "annotation_id": 7622,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000187167.png",
+            "license_id": 5,
+            "source_url": "http://images.cocodataset.org/train2017/000000187167.jpg"
+        },
+        {
+            "image_id": 209288,
+            "annotation_id": 1816202,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000209288.png",
+            "license_id": 5,
+            "source_url": "http://images.cocodataset.org/train2017/000000209288.jpg"
+        },
+        {
+            "image_id": 403639,
+            "annotation_id": 49841,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000403639.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/train2017/000000403639.jpg"
+        },
+        {
+            "image_id": 140244,
+            "annotation_id": 8581,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000140244.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000140244.jpg"
+        },
+        {
+            "image_id": 50794,
+            "annotation_id": 49281,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000050794.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000050794.jpg"
+        },
+        {
+            "image_id": 566717,
+            "annotation_id": 48846,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000566717.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000566717.jpg"
+        },
+        {
+            "image_id": 377713,
+            "annotation_id": 11457,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000377713.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000377713.jpg"
+        },
+        {
+            "image_id": 209903,
+            "annotation_id": 47662,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000209903.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/train2017/000000209903.jpg"
+        },
+        {
+            "image_id": 231408,
+            "annotation_id": 51209,
+            "category": "cat",
+            "source_split": "train2017",
+            "filename": "coco_000000231408.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000231408.jpg"
+        },
+        {
+            "image_id": 26393,
+            "annotation_id": 9980,
+            "category": "dog",
+            "source_split": "train2017",
+            "filename": "coco_000000026393.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/train2017/000000026393.jpg"
+        }
+    ],
+    "test": [
+        {
+            "image_id": 236592,
+            "annotation_id": 8522,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000236592.png",
+            "license_id": 6,
+            "source_url": "http://images.cocodataset.org/val2017/000000236592.jpg"
+        },
+        {
+            "image_id": 170278,
+            "annotation_id": 6263,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000170278.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/val2017/000000170278.jpg"
+        },
+        {
+            "image_id": 364636,
+            "annotation_id": 9000,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000364636.png",
+            "license_id": 6,
+            "source_url": "http://images.cocodataset.org/val2017/000000364636.jpg"
+        },
+        {
+            "image_id": 486479,
+            "annotation_id": 6385,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000486479.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/val2017/000000486479.jpg"
+        },
+        {
+            "image_id": 565962,
+            "annotation_id": 46700,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000565962.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/val2017/000000565962.jpg"
+        },
+        {
+            "image_id": 399655,
+            "annotation_id": 7097,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000399655.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/val2017/000000399655.jpg"
+        },
+        {
+            "image_id": 300913,
+            "annotation_id": 46457,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000300913.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/val2017/000000300913.jpg"
+        },
+        {
+            "image_id": 193674,
+            "annotation_id": 9464,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000193674.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/val2017/000000193674.jpg"
+        },
+        {
+            "image_id": 347930,
+            "annotation_id": 5995,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000347930.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/val2017/000000347930.jpg"
+        },
+        {
+            "image_id": 329319,
+            "annotation_id": 48431,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000329319.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/val2017/000000329319.jpg"
+        },
+        {
+            "image_id": 357941,
+            "annotation_id": 46861,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000357941.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/val2017/000000357941.jpg"
+        },
+        {
+            "image_id": 416256,
+            "annotation_id": 51846,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000416256.png",
+            "license_id": 5,
+            "source_url": "http://images.cocodataset.org/val2017/000000416256.jpg"
+        },
+        {
+            "image_id": 17029,
+            "annotation_id": 12032,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000017029.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/val2017/000000017029.jpg"
+        },
+        {
+            "image_id": 167122,
+            "annotation_id": 1816422,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000167122.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/val2017/000000167122.jpg"
+        },
+        {
+            "image_id": 490171,
+            "annotation_id": 10122,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000490171.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/val2017/000000490171.jpg"
+        },
+        {
+            "image_id": 515025,
+            "annotation_id": 46615,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000515025.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/val2017/000000515025.jpg"
+        },
+        {
+            "image_id": 407083,
+            "annotation_id": 4987,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000407083.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/val2017/000000407083.jpg"
+        },
+        {
+            "image_id": 290843,
+            "annotation_id": 52285,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000290843.png",
+            "license_id": 5,
+            "source_url": "http://images.cocodataset.org/val2017/000000290843.jpg"
+        },
+        {
+            "image_id": 329219,
+            "annotation_id": 8032,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000329219.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/val2017/000000329219.jpg"
+        },
+        {
+            "image_id": 7386,
+            "annotation_id": 53299,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000007386.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/val2017/000000007386.jpg"
+        },
+        {
+            "image_id": 78565,
+            "annotation_id": 1796,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000078565.png",
+            "license_id": 7,
+            "source_url": "http://images.cocodataset.org/val2017/000000078565.jpg"
+        },
+        {
+            "image_id": 181969,
+            "annotation_id": 10195,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000181969.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/val2017/000000181969.jpg"
+        },
+        {
+            "image_id": 443303,
+            "annotation_id": 49797,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000443303.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/val2017/000000443303.jpg"
+        },
+        {
+            "image_id": 255664,
+            "annotation_id": 4561,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000255664.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/val2017/000000255664.jpg"
+        },
+        {
+            "image_id": 517832,
+            "annotation_id": 10417,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000517832.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/val2017/000000517832.jpg"
+        },
+        {
+            "image_id": 568690,
+            "annotation_id": 51485,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000568690.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/val2017/000000568690.jpg"
+        },
+        {
+            "image_id": 109055,
+            "annotation_id": 46514,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000109055.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/val2017/000000109055.jpg"
+        },
+        {
+            "image_id": 471789,
+            "annotation_id": 53139,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000471789.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/val2017/000000471789.jpg"
+        },
+        {
+            "image_id": 213445,
+            "annotation_id": 49315,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000213445.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/val2017/000000213445.jpg"
+        },
+        {
+            "image_id": 243344,
+            "annotation_id": 1816125,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000243344.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/val2017/000000243344.jpg"
+        },
+        {
+            "image_id": 532575,
+            "annotation_id": 4318,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000532575.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/val2017/000000532575.jpg"
+        },
+        {
+            "image_id": 134112,
+            "annotation_id": 3730,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000134112.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/val2017/000000134112.jpg"
+        },
+        {
+            "image_id": 320554,
+            "annotation_id": 52861,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000320554.png",
+            "license_id": 6,
+            "source_url": "http://images.cocodataset.org/val2017/000000320554.jpg"
+        },
+        {
+            "image_id": 407960,
+            "annotation_id": 51987,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000407960.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/val2017/000000407960.jpg"
+        },
+        {
+            "image_id": 231831,
+            "annotation_id": 47009,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000231831.png",
+            "license_id": 5,
+            "source_url": "http://images.cocodataset.org/val2017/000000231831.jpg"
+        },
+        {
+            "image_id": 287649,
+            "annotation_id": 47870,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000287649.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/val2017/000000287649.jpg"
+        },
+        {
+            "image_id": 225670,
+            "annotation_id": 6315,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000225670.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/val2017/000000225670.jpg"
+        },
+        {
+            "image_id": 84650,
+            "annotation_id": 50752,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000084650.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/val2017/000000084650.jpg"
+        },
+        {
+            "image_id": 223747,
+            "annotation_id": 49884,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000223747.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/val2017/000000223747.jpg"
+        },
+        {
+            "image_id": 494913,
+            "annotation_id": 48067,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000494913.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/val2017/000000494913.jpg"
+        },
+        {
+            "image_id": 415990,
+            "annotation_id": 5214,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000415990.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/val2017/000000415990.jpg"
+        },
+        {
+            "image_id": 80153,
+            "annotation_id": 8177,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000080153.png",
+            "license_id": 4,
+            "source_url": "http://images.cocodataset.org/val2017/000000080153.jpg"
+        },
+        {
+            "image_id": 385205,
+            "annotation_id": 51469,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000385205.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/val2017/000000385205.jpg"
+        },
+        {
+            "image_id": 309484,
+            "annotation_id": 8081,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000309484.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/val2017/000000309484.jpg"
+        },
+        {
+            "image_id": 245576,
+            "annotation_id": 52882,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000245576.png",
+            "license_id": 3,
+            "source_url": "http://images.cocodataset.org/val2017/000000245576.jpg"
+        },
+        {
+            "image_id": 519764,
+            "annotation_id": 51771,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000519764.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/val2017/000000519764.jpg"
+        },
+        {
+            "image_id": 479155,
+            "annotation_id": 12229,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000479155.png",
+            "license_id": 2,
+            "source_url": "http://images.cocodataset.org/val2017/000000479155.jpg"
+        },
+        {
+            "image_id": 1675,
+            "annotation_id": 46386,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000001675.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/val2017/000000001675.jpg"
+        },
+        {
+            "image_id": 108244,
+            "annotation_id": 47894,
+            "category": "cat",
+            "source_split": "val2017",
+            "filename": "coco_000000108244.png",
+            "license_id": 5,
+            "source_url": "http://images.cocodataset.org/val2017/000000108244.jpg"
+        },
+        {
+            "image_id": 489014,
+            "annotation_id": 1967,
+            "category": "dog",
+            "source_split": "val2017",
+            "filename": "coco_000000489014.png",
+            "license_id": 1,
+            "source_url": "http://images.cocodataset.org/val2017/000000489014.jpg"
+        }
+    ]
+}

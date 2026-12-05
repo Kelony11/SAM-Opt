@@ -1,0 +1,17 @@
+{
+    "model": "SAM ViT-B (bce_dice_best)",
+    "decoder_checkpoint": "bce_dice_best.pth",
+    "dataset": "COCO 2017 (cat/dog subset)",
+    "split": "test",
+    "device": "mps",
+    "samples": 50,
+    "prompt": "ground_truth_bounding_box",
+    "multimask_output": false,
+    "mean_iou": 0.6854635221087245,
+    "mean_dice": 0.7949326376614883,
+    "mean_pixel_accuracy": 0.9507555364184522,
+    "mean_precision": 0.6962197853595502,
+    "mean_recall": 0.9806250960829723,
+    "mean_predicted_iou": 0.8961617159843445,
+    "mean_inference_time_seconds": 3.3666779391793535
+}
