@@ -12,44 +12,45 @@ output_path = os.path.join(directory, f'Outputs/sam_vit_b_prune.pth')
 #load torch
 t = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
 
+#set cores
+torch.set_num_threads(8)
+torch.set_num_interop_threads(4)
+
 #load SAM model checkpoint
 print("Load model checkpoint")
 sam_checkpoint = "sam_vit_b_01ec64.pth"
 model_type = "vit_b"
 sam = sam_model_registry[model_type](checkpoint = sam_checkpoint)
-sam.to(t)
-sam.eval()
-
-#apply torch pruning
-print("Applying Torch Pruning")
-
-#generate exampple inputs, use cpu to avoid memory issues
-example_inputs = torch.randn(
-    1, 3, 1024, 1024,
-    device=t
+example_inputs = (
+    torch.randn(1, 3, 1024, 1024, device="cpu"),
 )
 
-#define pruning importance
-importance = tp.importance.MagnitudeImportance(p=2)
+sam.image_encoder.to("cpu")
 
-#init pruner using magintude pruning
+print("Init Pruner")
+importance = tp.importance.RandomImportance()
+
 pruner = tp.pruner.MagnitudePruner(
-    sam.image_encoder,
-    example_inputs,
+    model=sam.image_encoder,
+    example_inputs=example_inputs,
     importance=importance,
     pruning_ratio=0.1,
-    iterative_steps=1,
-    unwrapped_parameters=[]
+    iterative_steps=1
 )
 
+print("Pruner step")
 pruner.step()
 
+print("sam eval")
 #validate model
 sam.eval()
 
+print("validate")
 with torch.no_grad():
     output = sam.image_encoder(example_inputs)
 
+
+print("save")
 #Save compressed model
 torch.save(
     {

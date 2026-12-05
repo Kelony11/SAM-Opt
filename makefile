@@ -11,4 +11,4 @@ install:
 	./.venv/bin/pip install matplotlib
 	./.venv/bin/pip install segment_anything
 	./.venv/bin/pip install torchao
-	./.venv/bin/pip install torchpruning
+	./.venv/bin/pip install torch-pruning
