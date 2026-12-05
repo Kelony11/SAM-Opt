@@ -9,6 +9,7 @@ from pycocotools.coco import COCO
 from pycocotools import mask
 from pycocotools.cocoeval import COCOeval
 from segment_anything import sam_model_registry, SamAutomaticMaskGenerator
+from torchao.quantization import quantize_, Int8WeightOnlyConfig
 
 def show_anns(anns):
     #if empty return
@@ -20,7 +21,7 @@ def show_anns(anns):
     ax = plt.gca()
     ax.set_autoscale_on(False)
 
-    # Get image dimensions
+    #get image dimensions
     height, width = sorted_anns[0]['segmentation'].shape
 
     img = np.ones((height, width, 4))
@@ -37,29 +38,38 @@ def show_anns(anns):
 
 #set directory path
 directory = os.path.dirname(__file__)
+parent_directory = os.path.dirname(directory)
 
 #load torch
 t = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
 
 #set model directory
-sam_checkpoint = os.path.join(directory, "Outputs/sam_vit_b_int8.pth")
+sam_checkpoint = os.path.join(directory, "Compressed_Models/sam_vit_b_int8.pth")
 
-#reconstruct SAM 
-sam = sam_model_registry["vit_b"](checkpoint=None)
 
-#reapply quantization
-from torchao.quantization import quantize_, Int8WeightOnlyConfig
-
-quantize_(sam.image_encoder,Int8WeightOnlyConfig())
-
-#load compressed model
+#load updated checkpoint weights
 checkpoint = torch.load(
     sam_checkpoint,
     map_location="cpu",
-    weights_only=False
+    weights_only=True
 )
 
-sam.load_state_dict(checkpoint["state_dict"])
+#reconstruct SAM wih original checkpoint
+sam = sam_model_registry["vit_b"](
+    checkpoint=os.path.join(parent_directory, "models/sam_vit_b_01ec64.pth")
+)
+
+#apply quantization with no retraining
+quantize_(
+    sam.image_encoder,
+    Int8WeightOnlyConfig()
+)
+
+#load updated weights
+sam.load_state_dict(
+    checkpoint["state_dict"],
+    strict=True
+)
 
 #move model to device
 sam.to(t)
@@ -68,7 +78,7 @@ sam.eval()
 #load COCO dataset
 #load images
 coco = COCO(os.path.join(directory, f'COCO/annotations_trainval2017/annotations/instances_val2017.json'))
-img_ids = coco.getImgIds()[:5]
+img_ids = coco.getImgIds()[:50]
 img_cat = coco.getCatIds()
 results = []
 bin_masks = []

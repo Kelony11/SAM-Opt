@@ -8,16 +8,17 @@ from torchao.quantization import (
 
 #set directory path
 directory = os.path.dirname(__file__)
+parent_directory = os.path.dirname(directory)
 
 #define output path
-output_path = os.path.join(directory, f'Outputs/sam_vit_b_int8.pth')
+output_path = os.path.join(directory, f'Compressed_Models/sam_vit_b_int8.pth')
 
 #load torch
 t = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
 
 #load SAM model checkpoint
 print("Load model checkpoint")
-sam_checkpoint = "sam_vit_b_01ec64.pth"
+sam_checkpoint = os.path.join(parent_directory, "models/sam_vit_b_01ec64.pth")
 model_type = "vit_b"
 sam = sam_model_registry[model_type](checkpoint = sam_checkpoint)
 sam.to(t)

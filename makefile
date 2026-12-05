@@ -12,3 +12,5 @@ install:
 	./.venv/bin/pip install segment_anything
 	./.venv/bin/pip install torchao
 	./.venv/bin/pip install torch-pruning
+	./.venv/bin/pip install pandas
+	./.venv/bin/pip install tqdm

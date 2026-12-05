@@ -20,7 +20,7 @@ def show_anns(anns):
     ax = plt.gca()
     ax.set_autoscale_on(False)
 
-    # Get image dimensions
+    #get image dimensions
     height, width = sorted_anns[0]['segmentation'].shape
 
     img = np.ones((height, width, 4))
@@ -38,12 +38,13 @@ def show_anns(anns):
 
 #set directory path
 directory = os.path.dirname(__file__)
+parent_directory = os.path.dirname(directory)
 
 #load torch
 t = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
 
 #load SAM model checkpoint
-sam_checkpoint = "sam_vit_b_01ec64.pth"
+sam_checkpoint = os.path.join(parent_directory, "models/sam_vit_b_01ec64.pth")
 model_type = "vit_b"
 sam = sam_model_registry[model_type](checkpoint = sam_checkpoint)
 sam.to(t)

@@ -12,10 +12,10 @@ import torch.nn.functional as F
 from tqdm import tqdm
 from segment_anything import sam_model_registry, SamPredictor
 
-from src.samopt.data import SegmentationDataset
+from src.samopt.data import COCOSegmentationDataset
 from src.samopt.losses import get_loss_function
 from src.samopt.metrics import segmentation_metrics
-from scripts.evaluate import get_bounding_box, get_device
+from scripts.evaluate import get_device
 
 from torchao.quantization import (
     quantize_,
@@ -24,11 +24,13 @@ from torchao.quantization import (
 
 ROOT = Path(__file__).resolve().parents[1]
 
-DATA_DIR = ROOT / "data/processed/oxford_pets"
+PROJECT_DIR = ROOT / "SAM-Opt"
+DATA_DIR = PROJECT_DIR / "COCO" / "annotations_trainval2017" / "annotations"
 CACHE_DIR = ROOT / "data/processed/embeddings"
 CHECKPOINT = ROOT / "models/sam_vit_b_01ec64.pth"
-MODEL_DIR = ROOT / "models/fine_tuned"
+MODEL_DIR = PROJECT_DIR / "Compressed_Models"
 RESULTS_DIR = ROOT / "results/fine_tuning"
+QUANTIZED_CHECKPOINT = PROJECT_DIR / "Compressed_Models" / "sam_vit_b_int8.pth"
 
 SEED = 42
 IOU_LOSS_WEIGHT = 1.0
@@ -48,10 +50,10 @@ def file_hash(path):
 
 def configure_model(sam):
 
-    # Freeze the entire model.
+    #freeze model
     sam.requires_grad_(False)
 
-    # Unfreeze only the mask decoder.
+    #unfreeze mask decoder
     sam.mask_decoder.requires_grad_(True)
 
     sam.eval()
@@ -106,8 +108,6 @@ def get_cached_embedding(
             tuple(cached["input_size"])
         )
 
-    # Use no_grad instead of inference_mode because
-    # embeddings will be reused during backpropagation.
     with torch.no_grad():
 
         predictor.set_image(image)
@@ -131,7 +131,6 @@ def get_cached_embedding(
 
     return embedding.to(device), input_size
 
-
 def forward_mask(
     sam, predictor, image, mask,
     image_path, device, checkpoint_hash
@@ -145,49 +144,51 @@ def forward_mask(
         checkpoint_hash
     )
 
-    # Use the same bounding-box prompting strategy
-    # as the original baseline evaluation.
-    box = get_bounding_box(mask)
+    #get points
+    point = get_point_prompt(mask)
 
-    transformed_box = predictor.transform.apply_boxes(
-        box[None, :],
+    transformed_point = predictor.transform.apply_coords(
+        point[None, :],
         image.shape[:2]
     )
 
-    box_tensor = torch.as_tensor(
-        transformed_box,
+    point_coords = torch.as_tensor(
+        transformed_point,
         dtype=torch.float32,
+        device=device
+    )[None, :, :]
+
+    point_labels = torch.ones(
+        (1, 1),
+        dtype=torch.int,
         device=device
     )
 
-    # Frozen prompt encoder.
     with torch.no_grad():
 
-        sparse_embeddings, dense_embeddings = (
-            sam.prompt_encoder(
-                points=None,
-                boxes=box_tensor,
-                masks=None
-            )
+        sparse_embeddings, dense_embeddings = sam.prompt_encoder(
+            points=(point_coords, point_labels),
+            boxes=None,
+            masks=None
         )
 
         image_pe = sam.prompt_encoder.get_dense_pe()
 
-    # Trainable mask decoder.
+    #Set trainable mask decoder
     low_res_masks, predicted_iou = sam.mask_decoder(
         image_embeddings=embedding,
         image_pe=image_pe,
         sparse_prompt_embeddings=sparse_embeddings,
         dense_prompt_embeddings=dense_embeddings,
-        multimask_output=False
+        multimask_output=True
     )
 
-    # Restore logits to the original image dimensions.
+    #restore logits to the original image dimensions.
     logits = sam.postprocess_masks(
-        low_res_masks,
-        input_size,
-        image.shape[:2]
-    )
+    low_res_masks,
+    input_size,
+    image.shape[:2]
+)
 
     target = torch.as_tensor(
         mask,
@@ -195,32 +196,32 @@ def forward_mask(
         device=device
     )[None, None, :, :]
 
+    #expand target across candidates
+    target = target.expand(-1, logits.shape[1], -1, -1)
+
     assert logits.shape == target.shape
 
     return logits, predicted_iou, target
 
 
-def calculate_iou_target(logits, targets, threshold):
+def get_point_prompt(mask):
 
-    # Actual mask IoU becomes the supervision target
-    # for SAM's IoU prediction head.
-    with torch.no_grad():
+    #find foreground pixels.
+    foreground = np.argwhere(mask > 0)
 
-        predictions = logits > threshold
-        targets = targets > 0.5
+    if len(foreground) == 0:
+        raise ValueError("Ground-truth mask contains no foreground pixels")
 
-        intersection = (
-            predictions & targets
-        ).sum().float()
+    #randomly select a foreground pixel.
+    index = np.random.randint(len(foreground))
 
-        union = (
-            predictions | targets
-        ).sum().float()
+    y, x = foreground[index]
 
-        actual_iou = intersection / union.clamp_min(1)
-
-    return actual_iou.reshape(1)
-
+    #invert (y,x) for SAM
+    return np.array(
+        [x + 0.5, y + 0.5],
+        dtype=np.float32
+    )
 
 def train_epoch(
     sam, predictor, dataset, indices,
@@ -251,24 +252,52 @@ def train_epoch(
             checkpoint_hash
         )
 
-        # Primary segmentation loss.
-        mask_loss = loss_fn(logits, targets)
+        #calculate actual IoU for each candidate mask.
+        with torch.no_grad():
 
-        # Auxiliary IoU prediction loss.
-        actual_iou = calculate_iou_target(
-            logits,
-            targets,
-            sam.mask_threshold
+            predictions = logits > sam.mask_threshold
+            target_binary = targets[:, :1] > 0.5
+
+            intersection = (
+                predictions & target_binary
+            ).sum(dim=(2, 3))
+
+            union = (
+                predictions | target_binary
+            ).sum(dim=(2, 3))
+
+            actual_ious = (
+                intersection.float() /
+                union.clamp_min(1)
+            )
+
+            #select candidate with highest actual IoU.
+            best_mask_idx = actual_ious.argmax(dim=1)
+
+        #select corresponding logits.
+        selected_logits = logits[
+            torch.arange(logits.shape[0], device=device),
+            best_mask_idx
+        ].unsqueeze(1)
+
+        #gt mask.
+        target_mask = targets[:, :1]
+
+        #segmentation loss.
+        mask_loss = loss_fn(
+            selected_logits,
+            target_mask
         )
 
+        #IoU prediction loss for all candidates.
         iou_loss = F.mse_loss(
-            predicted_iou.reshape(-1),
-            actual_iou
+            predicted_iou,
+            actual_ious
         )
 
         total_loss = (
-            mask_loss
-            + IOU_LOSS_WEIGHT * iou_loss
+            mask_loss +
+            IOU_LOSS_WEIGHT * iou_loss
         )
 
         if not torch.isfinite(total_loss):
@@ -283,7 +312,6 @@ def train_epoch(
             foreach=False
         )
 
-        # Verify that actual decoder weights change.
         first_step = epoch == 1 and step == 0
 
         if first_step:
@@ -356,8 +384,10 @@ def validate(
             checkpoint_hash
         )
 
+        best_mask_idx = predicted_iou.argmax(dim=1).item()
+
         prediction = (
-            logits[0, 0] > sam.mask_threshold
+            logits[0, best_mask_idx] > sam.mask_threshold
         ).cpu().numpy()
 
         metrics = segmentation_metrics(
@@ -367,7 +397,7 @@ def validate(
 
         records.append({
             **metrics,
-            "predicted_iou": predicted_iou.item()
+            "predicted_iou": predicted_iou.max().item()
         })
 
     return {
@@ -417,7 +447,7 @@ def main():
     if args.train_limit is not None or args.val_limit is not None:
 
         run_name += (
-            f"_smoke_{args.train_limit}_{args.val_limit}"
+            f"_coco_{args.train_limit}_{args.val_limit}"
         )
 
     output_dir = RESULTS_DIR / run_name
@@ -427,19 +457,20 @@ def main():
 
     best_checkpoint = MODEL_DIR / f"{run_name}_best.pth"
 
-    checkpoint_hash = file_hash(ROOT / "Outputs/sam_vit_b_int8.pth")
+    checkpoint_hash = file_hash(QUANTIZED_CHECKPOINT)
 
     print(f"Device: {device}")
     print(f"Loss function: {args.loss}")
     print(f"Epochs: {args.epochs}")
     print(f"Learning rate: {args.lr}")
 
-    train_dataset = SegmentationDataset(
-        DATA_DIR, split="train"
+    #set min area low to avoid small annotations
+    train_dataset = COCOSegmentationDataset(
+        DATA_DIR, split="train", min_area=100
     )
 
-    val_dataset = SegmentationDataset(
-        DATA_DIR, split="val"
+    val_dataset = COCOSegmentationDataset(
+        DATA_DIR, split="val", min_area=100
     )
 
     train_indices = list(range(len(train_dataset)))
@@ -468,7 +499,7 @@ def main():
 
     loss_fn = get_loss_function(args.loss)
 
-    # Verify cached inference matches the original model.
+    #verify cached inference matches the original model.
     print("\nEvaluating model before fine-tuning...")
 
     initial_metrics = validate(
@@ -530,12 +561,20 @@ def main():
             best_epoch = epoch
             best_metrics = validation_metrics.copy()
 
-            # Save only the fine-tuned decoder weights.
+            #save only the fine-tuned decoder weights.
             torch.save({
-                key: value.detach().cpu()
-                for key, value in
-                sam.mask_decoder.state_dict().items()
+                "state_dict": sam.state_dict(),
+                "epoch": epoch,
+                "best_iou": best_iou,
+                "model": "SAM ViT-B",
+                "quantization": "INT8 Weight Only",
+                "loss_function": args.loss,
+                "learning_rate": args.lr,
+                "iou_loss_weight": IOU_LOSS_WEIGHT,
+                "base_checkpoint_sha256": checkpoint_hash,
             }, best_checkpoint)
+
+
 
             print("Best checkpoint saved")
 
@@ -546,7 +585,7 @@ def main():
 
     summary = {
         "model": "SAM ViT-B",
-        "dataset": "Oxford-IIIT Pet",
+        "dataset": "COCO",
         "loss_function": args.loss,
         "device": device,
         "seed": SEED,
@@ -614,7 +653,7 @@ def load_quantized_sam(device):
     print("Loading quantized checkpoint...")
 
     checkpoint = torch.load(
-        ROOT / "Outputs/sam_vit_b_int8.pth",
+        QUANTIZED_CHECKPOINT,
         map_location=device,
         weights_only=True
     )

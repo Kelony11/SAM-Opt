@@ -1,0 +1,357 @@
+Setup:
+1. Make sure sam vit_b model is in models folder 
+2. Make sure annotations_trainval2017.zip, val2017.zip and train2017.zip is unzipped in COCO folder(train2017.zip is not included due to size can be found on here: https://cocodataset.org/#download)
+3. Run SAMCompress_Quantize.py to obtain quantized model
+4. Run train_quantize.py with the follwoing command: python train_quantize.py --lr 1e-6 --loss bce_dice --epochs 25 --train-limit 500 --val-limit 100
+5. Run eval python files SAMBaseline.py(baseline model), SAMCompress_Quantize_eval.py(quantizd model no retraining) and SAMCompress_Quantize_train_eval.py(retrained quantized model)
+6. can run Model_size_compare.py to get size comparison
+
+Contributions:
+Brian - Implemented COCO dataset evaluations
+        Modified train.py to make train_quantize.py, which retrains quantized model to perform better with SamAutomaticMaskGenerator
+        and does retraining with COCO image dataset
+        Made SAMCompress_ files to evaluate quantized model with and without retraining, as well as quantize model and prune model(Pruning does not work on tested hardware due to hardware limitations)
+        Made SAMBaseline which uses COCO evaluation
+        Modified data.py to include a COCO dataclass
+        added Model_size_compare.py to showcase quantized model size
+
+Results:
+ python SAMCompress_Quantize.py
+W1205 11:48:17.320000 27059 .venv/lib/python3.12/site-packages/torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Load model checkpoint
+Applying TorchAO INT8 quantization
+
+
+python train_quantize.py --lr 1e-6 --loss bce_dice --epochs 25 --train-limit 500 --val-limit 100
+W1205 11:48:40.027000 27178 .venv/lib/python3.12/site-packages/torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Device: cuda
+Loss function: bce_dice
+Epochs: 25
+Learning rate: 1e-06
+loading annotations into memory...
+Done (t=4.09s)
+creating index...
+index created!
+Loaded COCO train dataset
+Object instances: 774942
+Unique images: 117179
+loading annotations into memory...
+Done (t=0.17s)
+creating index...
+index created!
+Loaded COCO val dataset
+Object instances: 33144
+Unique images: 4949
+Training samples: 500
+Validation samples: 100
+Loading original SAM architecture...
+Applying INT8 quantization to image encoder...
+Loading quantized checkpoint...
+Quantized SAM successfully loaded
+Total parameters: 93,735,472
+Trainable parameters: 4,058,340
+Frozen parameters: 89,677,132
+Trainable percentage: 4.33%
+
+Evaluating model before fine-tuning...
+Validating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:00<00:00, 112.64it/s]
+Initial validation IoU: 0.5075
+
+===== EPOCH 1/25 =====
+Training epoch 1:   0%|                                                                                                                                                         | 0/500 [00:00<?, ?it/s]
+Gradient flow: PASSED
+Decoder weight update: PASSED
+Frozen encoder gradient check: PASSED
+Training epoch 1: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:08<00:00, 61.70it/s]
+Validating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:00<00:00, 140.06it/s]
+Training loss: 0.4368
+Validation IoU: 0.5153
+Validation Dice: 0.6153
+Best checkpoint saved
+
+===== EPOCH 2/25 =====
+Training epoch 2: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:08<00:00, 58.73it/s]
+Validating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:00<00:00, 142.06it/s]
+Training loss: 0.3745
+Validation IoU: 0.6140
+Validation Dice: 0.7141
+Best checkpoint saved
+
+===== EPOCH 3/25 =====
+Training epoch 3: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:08<00:00, 61.52it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 96.94it/s]
+Training loss: 0.3551
+Validation IoU: 0.5486
+Validation Dice: 0.6505
+
+===== EPOCH 4/25 =====
+Training epoch 4: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:09<00:00, 51.04it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 69.68it/s]
+Training loss: 0.3493
+Validation IoU: 0.5407
+Validation Dice: 0.6390
+
+===== EPOCH 5/25 =====
+Training epoch 5: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:13<00:00, 37.85it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 58.41it/s]
+Training loss: 0.3350
+Validation IoU: 0.5796
+Validation Dice: 0.6805
+
+===== EPOCH 6/25 =====
+Training epoch 6: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:10<00:00, 48.40it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 50.92it/s]
+Training loss: 0.3326
+Validation IoU: 0.6041
+Validation Dice: 0.7065
+
+===== EPOCH 7/25 =====
+Training epoch 7: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:11<00:00, 42.20it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 63.84it/s]
+Training loss: 0.3314
+Validation IoU: 0.6142
+Validation Dice: 0.7136
+Best checkpoint saved
+
+===== EPOCH 8/25 =====
+Training epoch 8: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:11<00:00, 43.98it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 77.70it/s]
+Training loss: 0.3100
+Validation IoU: 0.6147
+Validation Dice: 0.7185
+Best checkpoint saved
+
+===== EPOCH 9/25 =====
+Training epoch 9: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:09<00:00, 53.29it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 71.22it/s]
+Training loss: 0.3104
+Validation IoU: 0.5988
+Validation Dice: 0.6954
+
+===== EPOCH 10/25 =====
+Training epoch 10: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:09<00:00, 52.36it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 70.40it/s]
+Training loss: 0.2992
+Validation IoU: 0.6226
+Validation Dice: 0.7204
+Best checkpoint saved
+
+===== EPOCH 11/25 =====
+Training epoch 11: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:09<00:00, 53.38it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 65.12it/s]
+Training loss: 0.3073
+Validation IoU: 0.6159
+Validation Dice: 0.7149
+
+===== EPOCH 12/25 =====
+Training epoch 12: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:10<00:00, 46.81it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 66.69it/s]
+Training loss: 0.2929
+Validation IoU: 0.5752
+Validation Dice: 0.6659
+
+===== EPOCH 13/25 =====
+Training epoch 13: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:09<00:00, 54.55it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 65.12it/s]
+Training loss: 0.2980
+Validation IoU: 0.6058
+Validation Dice: 0.7039
+
+===== EPOCH 14/25 =====
+Training epoch 14: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:09<00:00, 53.12it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 67.77it/s]
+Training loss: 0.2914
+Validation IoU: 0.6013
+Validation Dice: 0.6965
+
+===== EPOCH 15/25 =====
+Training epoch 15: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:09<00:00, 51.64it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 64.16it/s]
+Training loss: 0.2970
+Validation IoU: 0.6269
+Validation Dice: 0.7210
+Best checkpoint saved
+
+===== EPOCH 16/25 =====
+Training epoch 16: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:10<00:00, 49.39it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 64.79it/s]
+Training loss: 0.2895
+Validation IoU: 0.5802
+Validation Dice: 0.6723
+
+===== EPOCH 17/25 =====
+Training epoch 17: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:09<00:00, 52.33it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 68.04it/s]
+Training loss: 0.3131
+Validation IoU: 0.5724
+Validation Dice: 0.6655
+
+===== EPOCH 18/25 =====
+Training epoch 18: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:09<00:00, 50.58it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 67.04it/s]
+Training loss: 0.2810
+Validation IoU: 0.6013
+Validation Dice: 0.7007
+
+===== EPOCH 19/25 =====
+Training epoch 19: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:09<00:00, 51.85it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 68.47it/s]
+Training loss: 0.2934
+Validation IoU: 0.6206
+Validation Dice: 0.7240
+
+===== EPOCH 20/25 =====
+Training epoch 20: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:09<00:00, 53.41it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 69.63it/s]
+Training loss: 0.2977
+Validation IoU: 0.5689
+Validation Dice: 0.6634
+
+===== EPOCH 21/25 =====
+Training epoch 21: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:09<00:00, 53.92it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 62.91it/s]
+Training loss: 0.2815
+Validation IoU: 0.5881
+Validation Dice: 0.6878
+
+===== EPOCH 22/25 =====
+Training epoch 22: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:09<00:00, 55.44it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 67.95it/s]
+Training loss: 0.2601
+Validation IoU: 0.5911
+Validation Dice: 0.6843
+
+===== EPOCH 23/25 =====
+Training epoch 23: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:09<00:00, 54.62it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 67.14it/s]
+Training loss: 0.2820
+Validation IoU: 0.6172
+Validation Dice: 0.7149
+
+===== EPOCH 24/25 =====
+Training epoch 24: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:10<00:00, 49.92it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 69.70it/s]
+Training loss: 0.2718
+Validation IoU: 0.6061
+Validation Dice: 0.7076
+
+===== EPOCH 25/25 =====
+Training epoch 25: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:10<00:00, 47.28it/s]
+Validating: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 100/100 [00:01<00:00, 68.28it/s]
+Training loss: 0.2791
+Validation IoU: 0.6108
+Validation Dice: 0.7089
+
+===== FINE-TUNING RESULTS =====
+Loss function: bce_dice
+Best epoch: 15
+Best validation IoU: 0.6269
+Best validation Dice: 0.7210
+IoU improvement: +11.93 pp
+Checkpoint saved: /home/bbrisson/ECE_EMB_AI/Final_proj/SAM-Opt/Compressed_Models/bce_dice_coco_500_100_best.pth
+Results saved: /home/bbrisson/ECE_EMB_AI/Final_proj/results/fine_tuning/bce_dice_coco_500_100
+Model fine-tuning completed successfully
+
+
+
+python SAMBaseline.py
+loading annotations into memory...
+Done (t=0.16s)
+creating index...
+index created!
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.01s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *segm*
+DONE (t=0.20s).
+Accumulating evaluation results...
+DONE (t=0.01s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.023
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.037
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.023
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.007
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.039
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.054
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.010
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.114
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.289
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.183
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.390
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.393
+
+
+
+python SAMCompress_Quantize_eval.py
+W1205 12:09:12.921000 30886 .venv/lib/python3.12/site-packages/torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+loading annotations into memory...
+Done (t=0.18s)
+creating index...
+index created!
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.01s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *segm*
+DONE (t=0.17s).
+Accumulating evaluation results...
+DONE (t=0.01s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.023
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.037
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.024
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.007
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.040
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.055
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.010
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.114
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.294
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.188
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.398
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.395
+
+
+python SAMCompress_Quantize_train_eval.py
+W1205 12:17:15.250000 33292 .venv/lib/python3.12/site-packages/torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+loading annotations into memory...
+Done (t=0.17s)
+creating index...
+index created!
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=0.00s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *segm*
+DONE (t=0.02s).
+Accumulating evaluation results...
+DONE (t=0.00s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.032
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.041
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.034
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.002
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.107
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.067
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.030
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.123
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.123
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.003
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.176
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.342
+ 
+
+python Model_size_compare.py
+W1205 12:38:10.138000 36189 .venv/lib/python3.12/site-packages/torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+
+SAM MODEL SIZE COMPARISON
+Model                       Parameters        Tensor MB      File MB        Data Type           Compression    
+Base SAM Model              93,735,728        357.57         357.67         float32             0.00%          
+Quantized no retrain        93,735,728        357.57         115.12         float32             67.81%         
+Quantized with retrain      93,735,728        357.57         115.12         float32             67.81%   
