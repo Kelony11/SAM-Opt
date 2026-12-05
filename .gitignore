@@ -29,4 +29,4 @@ results/*
 !results/.gitkeep
 
 # Environment variables
-.env
+.envSAM-Opt-trained-decoders.zip
