@@ -1,0 +1,34 @@
+{
+    "model": "SAM ViT-B",
+    "dataset": "Oxford-IIIT Pet",
+    "loss_function": "bce",
+    "device": "mps",
+    "seed": 42,
+    "epochs": 3,
+    "learning_rate": 0.0001,
+    "batch_size": 1,
+    "weight_decay": 0.0001,
+    "iou_loss_weight": 1.0,
+    "base_checkpoint_sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912",
+    "training_samples": 120,
+    "validation_samples": 30,
+    "best_epoch": 3,
+    "initial_validation_metrics": {
+        "mean_iou": 0.6623440037155707,
+        "mean_dice": 0.7360818851138796,
+        "mean_pixel_accuracy": 0.8048815658107464,
+        "mean_precision": 0.8094451957524066,
+        "mean_recall": 0.6823186087944767,
+        "mean_predicted_iou": 0.9329698503017425
+    },
+    "best_validation_metrics": {
+        "mean_iou": 0.8934234881091386,
+        "mean_dice": 0.9428574413099867,
+        "mean_pixel_accuracy": 0.9564378118685138,
+        "mean_precision": 0.9619848997685115,
+        "mean_recall": 0.9278889721781092,
+        "mean_predicted_iou": 0.9016551514466603
+    },
+    "iou_improvement": 0.23107948439356796,
+    "checkpoint": "models/fine_tuned/bce_best.pth"
+}

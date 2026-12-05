@@ -134,6 +134,13 @@ def main():
         default=None
     )
 
+    parser.add_argument(
+        "--decoder",
+        type=Path,
+        default=None,
+        help="Path to fine-tuned mask decoder checkpoint"
+    )
+
     args = parser.parse_args()
 
     if args.limit is not None and args.limit < 1:
@@ -141,16 +148,34 @@ def main():
 
     device = get_device()
 
-    run_name = f"oxford_{args.split}"
+    decoder_path = args.decoder
+
+    if decoder_path is not None:
+        decoder_path = decoder_path.resolve()
+
+        if not decoder_path.is_file():
+            raise FileNotFoundError(decoder_path)
+
+        model_name = f"SAM ViT-B ({decoder_path.stem})"
+
+        output_root = ROOT / "results/fine_tuned_evaluation"
+
+        run_name = f"{decoder_path.stem}_oxford_{args.split}"
+
+    else:
+        model_name = "SAM ViT-B"
+        output_root = OUTPUT_DIR
+        run_name = f"oxford_{args.split}"
 
     if args.limit is not None:
         run_name += f"_smoke_{args.limit}"
 
-    output_dir = OUTPUT_DIR / run_name
+    output_dir = output_root / run_name
     output_dir.mkdir(parents=True, exist_ok=True)
 
+
     print(f"Device: {device}")
-    print("Model: SAM ViT-B")
+    print(f"Model: {model_name}")
     print(f"Dataset split: {args.split}")
 
     dataset = SegmentationDataset(
@@ -170,6 +195,22 @@ def main():
     sam = sam_model_registry["vit_b"](
         checkpoint=str(CHECKPOINT)
     )
+
+    if decoder_path is not None:
+        print(f"Loading fine-tuned decoder: {decoder_path}")
+
+        decoder_weights = torch.load(
+            decoder_path,
+            map_location="cpu",
+            weights_only=True
+        )
+
+        sam.mask_decoder.load_state_dict(
+            decoder_weights,
+            strict=True
+        )
+
+        print("Fine-tuned decoder loaded successfully")
 
     sam.to(device=device)
     sam.eval()
@@ -234,7 +275,12 @@ def main():
     )
 
     summary = {
-        "model": "SAM ViT-B",
+        "model": model_name,
+        "decoder_checkpoint": (
+            decoder_path.name
+            if decoder_path is not None
+            else None
+        ),
         "dataset": "Oxford-IIIT Pet",
         "split": args.split,
         "device": device,
@@ -271,7 +317,7 @@ def main():
             print(f"{key}: {value}")
 
     print(f"\nResults saved to: {output_dir}")
-    print("Baseline evaluation completed successfully")
+    print("Model evaluation completed successfully")
 
 
 if __name__ == "__main__":
