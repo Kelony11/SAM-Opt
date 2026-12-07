@@ -77,7 +77,7 @@ sam.eval()
 #load COCO dataset
 #load images
 coco = COCO(os.path.join(directory, f'COCO/annotations_trainval2017/annotations/instances_val2017.json'))
-img_ids = coco.getImgIds()[:50]
+img_ids = coco.getImgIds()[:3]
 img_cat = coco.getCatIds()
 results = []
 bin_masks = []
