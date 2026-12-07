@@ -29,9 +29,9 @@ results/*
 !results/.gitkeep
 
 # Environment variables
-.env
+.envSAM-Opt-trained-decoders.zip
 
-COCO/annotations_trainval2017
+/COCO/annotations_trainval2017
 COCO/val2017
 COCO/train2017
 COCO/train2017.zip
