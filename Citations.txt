@@ -1,0 +1,12 @@
+The following are citations for datasets and models used in this codebase:
+References
+
+[1]
+A. Kirillov et al., "Segment Anything," 2023 IEEE/CVF International Conference on Computer Vision (ICCV), Paris, France, 2023, pp. 3992-4003, doi: 10.1109/ICCV51070.2023.00371. 
+
+[2]
+“Visual Geometry Group - University of Oxford.” Accessed: Dec. 06, 2026. [Online]. Available: https://www.robots.ox.ac.uk/~vgg/data/pets/
+
+[3]
+“COCO - Common Objects in Context.” Accessed: Dec. 06, 2026. [Online]. Available: https://cocodataset.org/#home
+
