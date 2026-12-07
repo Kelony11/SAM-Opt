@@ -21,6 +21,9 @@ W1205 11:48:17.320000 27059 .venv/lib/python3.12/site-packages/torch/utils/_pytr
 Load model checkpoint
 Applying TorchAO INT8 quantization
 
+Commands:
+ython train_quantize.py --lr 1e-6 --loss bce_dice --epochs 25 --train-limit 500 --val-limit 100
+
 
 python train_quantize.py --lr 1e-6 --loss bce_dice --epochs 25 --train-limit 500 --val-limit 100
 W1205 11:48:40.027000 27178 .venv/lib/python3.12/site-packages/torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
