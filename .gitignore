@@ -34,6 +34,7 @@ results/*
 /COCO/annotations_trainval2017
 COCO/val2017
 COCO/train2017
+<<<<<<< HEAD
 COCO/train2017.zip
 
 .nfs*
@@ -78,3 +79,6 @@ _darcs
 **/node_modules
 yarn.lock
 package-lock.json
+=======
+COCO/train2017.zip
+>>>>>>> 01411a4 (finished quantization compression, retraining and documented contributions and results)

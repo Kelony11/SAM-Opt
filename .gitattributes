@@ -1,7 +1,12 @@
 *.psd filter=lfs diff=lfs merge=lfs -text
 *.mp4 filter=lfs diff=lfs merge=lfs -text
 <<<<<<< HEAD
+<<<<<<< HEAD
 COCO/annotations_trainval2017.zip filter=lfs diff=lfs merge=lfs -text
 COCO/val2017.zip filter=lfs diff=lfs merge=lfs -text
 =======
 >>>>>>> b1d3ae9 (Squashed 'third_party/segment-anything/' content from commit dca509f)
+=======
+COCO/annotations_trainval2017.zip filter=lfs diff=lfs merge=lfs -text
+COCO/val2017.zip filter=lfs diff=lfs merge=lfs -text
+>>>>>>> 01411a4 (finished quantization compression, retraining and documented contributions and results)

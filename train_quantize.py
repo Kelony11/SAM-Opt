@@ -653,7 +653,11 @@ def load_quantized_sam(device):
     print("Loading quantized checkpoint...")
 
     checkpoint = torch.load(
+<<<<<<< HEAD
         QUANTIZED_CHECKPOINT,
+=======
+        ROOT / "Outputs/sam_vit_b_int8.pth",
+>>>>>>> eec63ac (updated model compression code)
         map_location=device,
         weights_only=True
     )
