@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Virtual environment
 venv/
 .venv/
@@ -36,7 +35,7 @@ results/*
 COCO/val2017
 COCO/train2017
 COCO/train2017.zip
-=======
+
 .nfs*
 
 # compilation and distribution
@@ -79,4 +78,3 @@ _darcs
 **/node_modules
 yarn.lock
 package-lock.json
->>>>>>> b1d3ae9 (Squashed 'third_party/segment-anything/' content from commit dca509f)

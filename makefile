@@ -11,6 +11,10 @@ install:
 	./.venv/bin/pip install matplotlib
 	./.venv/bin/pip install segment_anything
 	./.venv/bin/pip install torchao
+<<<<<<< HEAD
 	./.venv/bin/pip install torch-pruning
 	./.venv/bin/pip install pandas
 	./.venv/bin/pip install tqdm
+=======
+	./.venv/bin/pip install torchpruning
+>>>>>>> b4502e8 (uploading model compression)
